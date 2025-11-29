@@ -88,9 +88,9 @@ module Exercises
       return 100 if str1 == str2
 
       distance = levenshtein_distance(str1, str2)
-      max_length = [str1.length, str2.length].max
+      max_length = [ str1.length, str2.length ].max
       similarity = ((max_length - distance).to_f / max_length * 100).round(2)
-      [similarity, 0].max
+      [ similarity, 0 ].max
     end
 
     def levenshtein_distance(str1, str2)
