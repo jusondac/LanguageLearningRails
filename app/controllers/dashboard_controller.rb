@@ -5,7 +5,7 @@ class DashboardController < ApplicationController
                                    .includes(:vocabulary)
                                    .order(last_practiced: :desc)
                                    .limit(10)
-    
+
     if current_language
       @stats = calculate_user_stats
     end
@@ -17,7 +17,7 @@ class DashboardController < ApplicationController
     progresses = current_user.user_progresses
                             .joins(:vocabulary)
                             .where(vocabularies: { language_id: current_language.id })
-    
+
     {
       total_words: progresses.count,
       correct_total: progresses.sum(:correct_count),
@@ -28,7 +28,7 @@ class DashboardController < ApplicationController
 
   def calculate_average_accuracy(progresses)
     return 0 if progresses.empty?
-    
+
     accuracies = progresses.map(&:accuracy_percentage)
     (accuracies.sum / accuracies.size).round(2)
   end

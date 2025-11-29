@@ -1,0 +1,55 @@
+<div data-controller="spell-exercise">
+  <div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-800 mb-2">Spell Exercise</h1>
+    <p class="text-gray-600">Type the correct word for each translation</p>
+    <div class="mt-4 bg-blue-100 rounded-full h-4 overflow-hidden">
+      <div data-spell-exercise-target="progress" 
+           class="bg-blue-600 h-full transition-all duration-300 flex items-center justify-center text-xs text-white font-bold"
+           style="width: 20%">
+        1 / <%= exercise_data[:questions].length %>
+      </div>
+    </div>
+  </div>
+  <%= form_with url: exercises_path, method: :post, data: { action: "submit->spell-exercise#submit" } do |f| %>
+    <%= hidden_field_tag :exercise_type, "spell" %>
+    <div class="space-y-6">
+      <% exercise_data[:questions].each_with_index do |question, index| %>
+        <div class="question-card bg-white rounded-lg shadow-lg p-8 border-2 border-gray-200">
+          <div class="mb-4">
+            <span class="text-sm text-gray-500">Question <%= index + 1 %></span>
+            <h3 class="text-2xl font-bold text-gray-800 mt-2">
+              <%= question[:translation] %>
+            </h3>
+          </div>
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Type the word in <%= current_language.name %>:
+            </label>
+            <%= text_field_tag "answers[#{index}][answer]", nil,
+                              data: { 
+                                spell_exercise_target: "input",
+                                question_id: question[:id],
+                                action: "input->spell-exercise#checkSpelling"
+                              },
+                              placeholder: "Type your answer...",
+                              class: "w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-lg" %>
+            <%= hidden_field_tag "answers[#{index}][id]", question[:id] %>
+            <div data-spell-exercise-target="feedback" class="mt-2"></div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div data-spell-exercise-target="hint" 
+                 data-word="<%= question[:hint] %>"
+                 class="text-sm text-gray-600">
+              Hint: <%= question[:hint] %> (<%= question[:word_length] %> letters)
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="mt-8 text-center space-x-4">
+      <%= f.submit "Submit All Answers", 
+                   data: { spell_exercise_target: "submitBtn" },
+                   class: "px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-lg font-semibold" %>
+    </div>
+  <% end %>
+</div>

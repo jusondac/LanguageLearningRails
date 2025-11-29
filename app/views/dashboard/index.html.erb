@@ -1,0 +1,87 @@
+<div class="max-w-7xl mx-auto">
+  <h1 class="text-4xl font-bold text-gray-800 mb-8">Dashboard</h1>
+  <% if current_language %>
+    <!-- Stats Section -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="text-sm text-gray-600 mb-2">Total Words</div>
+        <div class="text-3xl font-bold text-blue-600"><%= @stats[:total_words] %></div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="text-sm text-gray-600 mb-2">Correct Answers</div>
+        <div class="text-3xl font-bold text-green-600"><%= @stats[:correct_total] %></div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="text-sm text-gray-600 mb-2">Incorrect Answers</div>
+        <div class="text-3xl font-bold text-red-600"><%= @stats[:incorrect_total] %></div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="text-sm text-gray-600 mb-2">Average Accuracy</div>
+        <div class="text-3xl font-bold text-purple-600"><%= @stats[:average_accuracy] %>%</div>
+      </div>
+    </div>
+    <!-- Exercise Types -->
+    <div class="bg-white rounded-lg shadow p-8 mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Choose an Exercise</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Match Exercise -->
+        <div class="border-2 border-gray-200 rounded-lg p-6 hover:border-blue-500 transition cursor-pointer">
+          <%= link_to new_exercise_path(exercise_type: "match"), class: "block" do %>
+            <div class="text-5xl mb-4">🎯</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Match</h3>
+            <p class="text-gray-600">Match words with their translations. 5 pairs per round.</p>
+          <% end %>
+        </div>
+        <!-- Spell Exercise -->
+        <div class="border-2 border-gray-200 rounded-lg p-6 hover:border-blue-500 transition cursor-pointer">
+          <%= link_to new_exercise_path(exercise_type: "spell"), class: "block" do %>
+            <div class="text-5xl mb-4">✏️</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Spell</h3>
+            <p class="text-gray-600">Type the correct word based on the translation.</p>
+          <% end %>
+        </div>
+        <!-- Fill Exercise -->
+        <div class="border-2 border-gray-200 rounded-lg p-6 hover:border-blue-500 transition cursor-pointer">
+          <%= link_to new_exercise_path(exercise_type: "fill"), class: "block" do %>
+            <div class="text-5xl mb-4">📝</div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Fill</h3>
+            <p class="text-gray-600">Fill in the blanks in sentences.</p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    <!-- Recent Progress -->
+    <% if @recent_progress.any? %>
+      <div class="bg-white rounded-lg shadow p-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Recent Progress</h2>
+        <div class="space-y-4">
+          <% @recent_progress.each do |progress| %>
+            <div class="flex items-center justify-between border-b pb-4">
+              <div>
+                <div class="font-semibold text-gray-800"><%= progress.vocabulary.word %></div>
+                <div class="text-sm text-gray-600"><%= progress.vocabulary.translation %></div>
+              </div>
+              <div class="text-right">
+                <div class="text-sm text-gray-600">
+                  <%= progress.accuracy_percentage %>% accuracy
+                </div>
+                <div class="text-xs text-gray-500">
+                  <%= time_ago_in_words(progress.last_practiced) %> ago
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <!-- No Language Selected -->
+    <div class="bg-white rounded-lg shadow p-12 text-center">
+      <div class="text-6xl mb-4">🌍</div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">Welcome to Language Learning!</h2>
+      <p class="text-gray-600 mb-8">Start by selecting a language you want to learn.</p>
+      <%= link_to "Choose a Language", languages_path, 
+                  class: "inline-block px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-lg font-semibold" %>
+    </div>
+  <% end %>
+</div>

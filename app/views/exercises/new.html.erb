@@ -1,0 +1,12 @@
+<div class="max-w-6xl mx-auto">
+  <% if @exercise_data && !@exercise_data[:error] %>
+    <% case @exercise_type %>
+    <% when "match" %>
+      <%= render "exercises/match_exercise", exercise_data: @exercise_data %>
+    <% when "spell" %>
+      <%= render "exercises/spell_exercise", exercise_data: @exercise_data %>
+    <% when "fill" %>
+      <%= render "exercises/fill_exercise", exercise_data: @exercise_data %>
+    <% end %>
+  <% end %>
+</div>

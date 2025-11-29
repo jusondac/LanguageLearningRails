@@ -1,0 +1,65 @@
+<div data-controller="fill-exercise">
+  <div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-800 mb-2">Fill in the Blanks</h1>
+    <p class="text-gray-600">Complete the sentences by filling in the missing words</p>
+    <div class="mt-4">
+      <span class="text-lg font-semibold">Progress: </span>
+      <span data-fill-exercise-target="score" class="text-2xl font-bold text-blue-600">
+        0 / <%= exercise_data[:questions].length %>
+      </span>
+    </div>
+  </div>
+  <%= form_with url: exercises_path, method: :post, data: { action: "submit->fill-exercise#submit" } do |f| %>
+    <%= hidden_field_tag :exercise_type, "fill" %>
+    <div class="space-y-6">
+      <% exercise_data[:questions].each_with_index do |question, index| %>
+        <div data-fill-exercise-target="sentence"
+             data-sentence-id="<%= question[:id] %>"
+             data-translation="<%= question[:translation] %>"
+             class="bg-white rounded-lg shadow-lg p-8 border-2 border-gray-200">
+          <div class="mb-4">
+            <span class="text-sm text-gray-500">Sentence <%= index + 1 %></span>
+          </div>
+          <div class="mb-6">
+            <% parts = question[:sentence_with_blanks].split("_____") %>
+            <div class="text-xl text-gray-800 leading-relaxed flex flex-wrap items-center gap-2">
+              <% parts.each_with_index do |part, part_index| %>
+                <span><%= part %></span>
+                <% if part_index < parts.length - 1 %>
+                  <%= text_field_tag "answers[#{index}][words][#{part_index}]", nil,
+                                    data: { 
+                                      fill_exercise_target: "input",
+                                      action: "input->fill-exercise#checkInput"
+                                    },
+                                    placeholder: "?",
+                                    class: "inline-block px-3 py-1 border-b-2 border-blue-500 focus:outline-none focus:border-blue-700 text-center w-32" %>
+                <% end %>
+              <% end %>
+            </div>
+            <%= hidden_field_tag "answers[#{index}][id]", question[:id] %>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="text-sm text-gray-600">
+              Translation: <span class="italic"><%= question[:translation] %></span>
+            </div>
+            <button type="button"
+                    data-action="click->fill-exercise#showHint"
+              class="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 transition text-sm">
+              Show Hint
+            </button>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="mt-8 text-center">
+      <%= f.submit "Submit Answers", 
+                   data: { fill_exercise_target: "submitBtn" },
+                   class: "px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-lg font-semibold opacity-50 cursor-not-allowed",
+                   disabled: true %>
+    </div>
+  <% end %>
+  <div class="mt-4 text-center">
+    <%= link_to "← Back to Dashboard", dashboard_index_path, 
+                class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+</div>
